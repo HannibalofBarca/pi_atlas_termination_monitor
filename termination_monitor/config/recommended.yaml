@@ -1,0 +1,88 @@
+# Recommended detectors and thresholds for the online termination monitor.
+#
+# Thresholds = the final rollout-tuned values: grid search on 50% of the attempts (seed 0) of the real-robot eval
+# rollouts (Pi Atlas, SERF, pi05 baseline, DynaMem, BUMBLE), pooled across systems; objective = caught rate - false
+# rate at 3 s tolerance (completion: operator "next" press; failure: teleop takeover start).
+# "holdout:" in a comment = the original pick on the training-distribution holdout, for reference.
+# Caveat (failure): on the rollouts no failure rule caught more takeovers than it false-fired, even with thresholds
+# searched on all the data; treat the failure rules as experimental.
+#
+# Signals: progress = VFE value + 1 in [0, 1] (Robometer: its progress); progress_ahead = Bellman head 30 frames
+# ahead, + 1; p_done = classifier P(done now) (completion bin 0, < 1 s left); success = Robometer success prob;
+# answer = VLM judge verdict (1 True, 0 False). See termination_monitor/heuristics.py.
+
+detectors:
+  bellman_hist_vfe:          # M1 Bellman history VFE, visual
+    type: vfe
+    hf_repo: Hannibal52Barca/pi_atlas_bellman_history_vfe
+    openpi_config: pi05_recap_sa_hist8_h30_bellman
+    signals: [progress, progress_ahead]
+    call: every frame
+  bellman_hist_vfe_spatial:  # M2 Bellman history VFE, spatial (target xyz in the prompt when given)
+    type: vfe
+    hf_repo: Hannibal52Barca/pi_atlas_bellman_history_vfe_spatial
+    openpi_config: pi05_recap_sa_hist8_h30_bellman_target
+    signals: [progress, progress_ahead]
+    call: every frame
+  recap_visual:              # M3 base RECAP, visual term_st
+    type: vfe
+    hf_repo: Hannibal52Barca/pi_atlas_recap_term_st_visual
+    openpi_config: pi05_recap_sa_term_st
+    signals: [progress]
+    call: every frame
+  p_done_visual:             # M4 completion-probability classifier, visual
+    type: vfe
+    hf_repo: Hannibal52Barca/pi_atlas_completion_classifier_visual
+    openpi_config: pi05_recap_sa_pdone_td
+    signals: [p_done]
+    call: every frame
+  robometer:                 # M5 lerobot/Robometer-4B, zero-shot (upstream weights)
+    type: robometer
+    hf_repo: lerobot/Robometer-4B
+    signals: [progress, success]
+    call: asynchronous, back to back (min period 0.5 s); output time = answer arrival
+  guardian:                  # M6 paulpacaud/guardian-vanilla (InternVL3-8B fine-tune, upstream weights)
+    type: guardian
+    hf_repo: paulpacaud/guardian-vanilla
+    signals: [answer]
+    call: asynchronous, back to back; output time = answer arrival
+  qwen_judge:                # M7 Qwen3.8-27B as judge, Guardian's prompt, output constrained to Guardian's format
+    type: qwen_judge
+    hf_repo: Qwen/Qwen3.8-27B
+    signals: [answer]
+    call: asynchronous, back to back; output time = answer arrival
+
+completion:
+  # C1 simple threshold
+  bellman_hist_vfe.threshold:         {rule: Threshold, inputs: [bellman_hist_vfe], signal: progress, thr: 0.95}          # holdout: 0.9
+  bellman_hist_vfe_spatial.threshold: {rule: Threshold, inputs: [bellman_hist_vfe_spatial], signal: progress, thr: 0.95}  # holdout: 0.9
+  recap_visual.threshold:             {rule: Threshold, inputs: [recap_visual], signal: progress, thr: 0.85}              # holdout: 0.9
+  p_done_visual.threshold:            {rule: Threshold, inputs: [p_done_visual], signal: p_done, thr: 0.6}                # holdout: 0.2
+  robometer.progress:                 {rule: Threshold, inputs: [robometer], signal: progress, thr: 0.9}                  # holdout: 0.9
+  robometer.success:                  {rule: Threshold, inputs: [robometer], signal: success, thr: 0.9}                   # holdout: 0.5
+  # C2 gated with the visual classifier: gate opens at progress > gate, then fire at the first p_done > thr
+  bellman_hist_vfe.gated:             {rule: Gated, inputs: [bellman_hist_vfe, p_done_visual], gate_signal: progress, gate: 0.2, signal: p_done, thr: 0.7}          # holdout: 0.4 / 0.2
+  bellman_hist_vfe_spatial.gated:     {rule: Gated, inputs: [bellman_hist_vfe_spatial, p_done_visual], gate_signal: progress, gate: 0.2, signal: p_done, thr: 0.7}  # same as the visual VFE (this pairing was not tuned); holdout: 0.4 / 0.2
+  recap_visual.gated:                 {rule: Gated, inputs: [recap_visual, p_done_visual], gate_signal: progress, gate: 0.2, signal: p_done, thr: 0.7}              # holdout: 0.4 / 0.2
+  robometer.gated:                    {rule: Gated, inputs: [robometer, p_done_visual], gate_signal: progress, gate: 0.4, signal: p_done, thr: 0.7}                 # holdout: 0.4 / 0.2
+  # C3 VLM judges
+  guardian.first_true:                {rule: FirstAnswer, inputs: [guardian], value: true}
+  qwen_judge.first_true:              {rule: FirstAnswer, inputs: [qwen_judge], value: true}
+
+failure:
+  # F1 cumulative deficit vs the T90 schedule (progress x seconds)
+  bellman_hist_vfe.deficit:           {rule: Deficit, inputs: [bellman_hist_vfe], deficit: 5}            # holdout: 1
+  bellman_hist_vfe_spatial.deficit:   {rule: Deficit, inputs: [bellman_hist_vfe_spatial], deficit: 3}    # holdout: 1
+  recap_visual.deficit:               {rule: Deficit, inputs: [recap_visual], deficit: 2}                # holdout: 1
+  robometer.deficit:                  {rule: Deficit, inputs: [robometer], deficit: 2}                   # holdout: 1
+  # F2 the same on EMA-smoothed progress (tau in s)
+  bellman_hist_vfe.deficit_ema:       {rule: Deficit, inputs: [bellman_hist_vfe], deficit: 5, tau: 0.5}            # holdout: 1, tau 1
+  bellman_hist_vfe_spatial.deficit_ema: {rule: Deficit, inputs: [bellman_hist_vfe_spatial], deficit: 3, tau: 1.0}  # holdout: 1, tau 1
+  recap_visual.deficit_ema:           {rule: Deficit, inputs: [recap_visual], deficit: 3, tau: 1.0}                # holdout: 1, tau 1
+  robometer.deficit_ema:              {rule: Deficit, inputs: [robometer], deficit: 3, tau: 1.0}                   # same as recap_visual (not tuned for Robometer); holdout: 1, tau 1
+  # F3 Bellman surprise (Bellman models only: needs progress_ahead)
+  bellman_hist_vfe.surprise:          {rule: Surprise, inputs: [bellman_hist_vfe], sig: 0.2}             # holdout: 0.1
+  bellman_hist_vfe_spatial.surprise:  {rule: Surprise, inputs: [bellman_hist_vfe_spatial], sig: 0.5}     # holdout: 0.1
+  # F4 VLM judges
+  guardian.first_false:               {rule: FirstAnswer, inputs: [guardian], value: false}
+  qwen_judge.first_false:             {rule: FirstAnswer, inputs: [qwen_judge], value: false}

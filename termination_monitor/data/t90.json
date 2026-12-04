@@ -1,0 +1,415 @@
+{
+ "source": "90th percentile of successful training-subtask durations per prompt (s), from the training split of adityx23/pi-atlas-full-640p-spatialanno (prompts with < 5 examples: their skill's; then all subtasks)",
+ "global_s": 35.71333333333335,
+ "min_s": 1.0,
+ "prompts": {
+  "go to the basket in the workshop": {
+   "t90_s": 40.45333333333333,
+   "skill": "go to"
+  },
+  "go to the drawer": {
+   "t90_s": 56.580000000000005,
+   "skill": "go to"
+  },
+  "go to the kitchen fridge": {
+   "t90_s": 58.11666666666666,
+   "skill": "go to"
+  },
+  "go to the kitchen microwave": {
+   "t90_s": 48.760000000000005,
+   "skill": "go to"
+  },
+  "go to the living room": {
+   "t90_s": 84.64666666666666,
+   "skill": "go to"
+  },
+  "go to the microwave": {
+   "t90_s": 93.63333333333328,
+   "skill": "go to"
+  },
+  "go to the plate": {
+   "t90_s": 41.75999999999999,
+   "skill": "go to"
+  },
+  "go to the robot": {
+   "t90_s": 16.566666666666666,
+   "skill": "go to"
+  },
+  "go to the shelf": {
+   "t90_s": 8.366666666666667,
+   "skill": "go to"
+  },
+  "go to the table": {
+   "t90_s": 69.00000000000001,
+   "skill": "go to"
+  },
+  "go to the table in the living room": {
+   "t90_s": 43.64,
+   "skill": "go to"
+  },
+  "go to the workshop cabinet": {
+   "t90_s": 42.86666666666667,
+   "skill": "go to"
+  },
+  "go to the workshop table": {
+   "t90_s": 48.43333333333334,
+   "skill": "go to"
+  },
+  "pick up a different item": {
+   "t90_s": 18.633333333333333,
+   "skill": "pick"
+  },
+  "pick up the T": {
+   "t90_s": 14.866666666666667,
+   "skill": "pick"
+  },
+  "pick up the box": {
+   "t90_s": 15.173333333333334,
+   "skill": "pick"
+  },
+  "pick up the eggplant": {
+   "t90_s": 19.0,
+   "skill": "pick"
+  },
+  "pick up the eggplant from the basket": {
+   "t90_s": 14.82000000000001,
+   "skill": "pick"
+  },
+  "pick up the freezer meal": {
+   "t90_s": 25.88,
+   "skill": "pick"
+  },
+  "pick up the freezer meal from the drawer": {
+   "t90_s": 17.800000000000004,
+   "skill": "pick"
+  },
+  "pick up the freezer meal from the microwave": {
+   "t90_s": 16.65,
+   "skill": "pick"
+  },
+  "pick up the mallet": {
+   "t90_s": 30.22666666666667,
+   "skill": "pick"
+  },
+  "pick up the marker": {
+   "t90_s": 18.633333333333333,
+   "skill": "pick"
+  },
+  "pick up the measuring tape": {
+   "t90_s": 10.046666666666669,
+   "skill": "pick"
+  },
+  "pick up the red chili": {
+   "t90_s": 10.85,
+   "skill": "pick"
+  },
+  "pick up the rubik's cube": {
+   "t90_s": 15.973333333333336,
+   "skill": "pick"
+  },
+  "pick up the soda": {
+   "t90_s": 22.346666666666664,
+   "skill": "pick"
+  },
+  "pick up the spray bottle": {
+   "t90_s": 15.646666666666672,
+   "skill": "pick"
+  },
+  "pick up the tool": {
+   "t90_s": 11.493333333333336,
+   "skill": "pick"
+  },
+  "pick up the white bottle": {
+   "t90_s": 18.633333333333333,
+   "skill": "pick"
+  },
+  "pick up the yellow cube": {
+   "t90_s": 18.633333333333333,
+   "skill": "pick"
+  },
+  "place the T": {
+   "t90_s": 7.906666666666668,
+   "skill": "place"
+  },
+  "place the T on the drawer": {
+   "t90_s": 5.920000000000001,
+   "skill": "place"
+  },
+  "place the T on the table": {
+   "t90_s": 7.760000000000002,
+   "skill": "place"
+  },
+  "place the box": {
+   "t90_s": 9.256666666666668,
+   "skill": "place"
+  },
+  "place the eggplant in the basket": {
+   "t90_s": 10.81,
+   "skill": "place"
+  },
+  "place the eggplant on the plate": {
+   "t90_s": 10.933333333333334,
+   "skill": "place"
+  },
+  "place the eggplant on the table": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the eggplant on the table in the living room": {
+   "t90_s": 9.733333333333334,
+   "skill": "place"
+  },
+  "place the freezer meal": {
+   "t90_s": 26.956666666666667,
+   "skill": "place"
+  },
+  "place the freezer meal in the microwave": {
+   "t90_s": 12.276666666666667,
+   "skill": "place"
+  },
+  "place the freezer meal on the drawer": {
+   "t90_s": 14.226666666666665,
+   "skill": "place"
+  },
+  "place the item on the drawer": {
+   "t90_s": 3.8333333333333335,
+   "skill": "place"
+  },
+  "place the item on the table": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the mallet on the drawer": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the mallet on the table": {
+   "t90_s": 8.213333333333333,
+   "skill": "place"
+  },
+  "place the marker on the drawer": {
+   "t90_s": 8.966666666666667,
+   "skill": "place"
+  },
+  "place the marker on the table": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the measuring tape": {
+   "t90_s": 6.6066666666666665,
+   "skill": "place"
+  },
+  "place the red chili in the basket": {
+   "t90_s": 7.3400000000000025,
+   "skill": "place"
+  },
+  "place the red chili on the drawer": {
+   "t90_s": 11.716666666666669,
+   "skill": "place"
+  },
+  "place the red chili on the plate": {
+   "t90_s": 15.639999999999999,
+   "skill": "place"
+  },
+  "place the red chili on the table": {
+   "t90_s": 9.073333333333334,
+   "skill": "place"
+  },
+  "place the rubik's cube": {
+   "t90_s": 20.016666666666666,
+   "skill": "place"
+  },
+  "place the soda": {
+   "t90_s": 20.26666666666667,
+   "skill": "place"
+  },
+  "place the spray bottle on the drawer": {
+   "t90_s": 10.846666666666666,
+   "skill": "place"
+  },
+  "place the spray bottle on the table": {
+   "t90_s": 14.976666666666667,
+   "skill": "place"
+  },
+  "place the tool": {
+   "t90_s": 7.346666666666667,
+   "skill": "place"
+  },
+  "place the tool on the drawer": {
+   "t90_s": 16.233333333333338,
+   "skill": "place"
+  },
+  "place the tool on the table": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the white bottle on the drawer": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the white bottle on the table": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "place the yellow cube": {
+   "t90_s": 16.12,
+   "skill": "place"
+  },
+  "open the drawer": {
+   "t90_s": 14.893333333333338,
+   "skill": "open"
+  },
+  "open the freezer": {
+   "t90_s": 25.663333333333334,
+   "skill": "open"
+  },
+  "open the fridge": {
+   "t90_s": 26.666666666666668,
+   "skill": "open"
+  },
+  "open the left drawer": {
+   "t90_s": 26.933333333333326,
+   "skill": "open"
+  },
+  "open the microwave": {
+   "t90_s": 45.88666666666667,
+   "skill": "open"
+  },
+  "open the middle drawer": {
+   "t90_s": 10.02,
+   "skill": "open"
+  },
+  "open the right drawer": {
+   "t90_s": 14.796666666666663,
+   "skill": "open"
+  },
+  "close the drawer": {
+   "t90_s": 11.8,
+   "skill": "close"
+  },
+  "close the freezer": {
+   "t90_s": 20.14666666666667,
+   "skill": "close"
+  },
+  "close the fridge": {
+   "t90_s": 16.573333333333334,
+   "skill": "close"
+  },
+  "close the microwave": {
+   "t90_s": 20.85,
+   "skill": "close"
+  },
+  "give the cube": {
+   "t90_s": 11.966666666666667,
+   "skill": "handoff"
+  },
+  "pick the cube": {
+   "t90_s": 10.480000000000008,
+   "skill": "handoff"
+  },
+  "place the cube": {
+   "t90_s": 6.8933333333333335,
+   "skill": "handoff"
+  },
+  "receive the cube": {
+   "t90_s": 23.72666666666667,
+   "skill": "handoff"
+  },
+  "calibrate the odometry": {
+   "t90_s": 35.71333333333335,
+   "skill": "calibrate"
+  },
+  "explore": {
+   "t90_s": 35.71333333333335,
+   "skill": "explore"
+  },
+  "stay idle": {
+   "t90_s": 35.71333333333335,
+   "skill": "idle"
+  },
+  "move the freezer meal from the microwave to the drawer": {
+   "t90_s": 35.71333333333335,
+   "skill": "long horizon"
+  },
+  "move backward 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move diagonally back-left 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move diagonally back-right 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move diagonally forward-left 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move diagonally forward-right 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move forward 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "move left 6 ft": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "rotate 360 degrees clockwise": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "rotate 360 degrees counterclockwise": {
+   "t90_s": 35.71333333333335,
+   "skill": "move"
+  },
+  "extend the measuring tape": {
+   "t90_s": 23.236666666666668,
+   "skill": "operate"
+  },
+  "retract the measuring tape": {
+   "t90_s": 17.88666666666667,
+   "skill": "operate"
+  },
+  "put the eggplant on the plate": {
+   "t90_s": 35.71333333333335,
+   "skill": "pick and place"
+  },
+  "put the red chili on the plate": {
+   "t90_s": 35.71333333333335,
+   "skill": "pick and place"
+  },
+  "press the 30 sec button on the microwave": {
+   "t90_s": 35.71333333333335,
+   "skill": "press"
+  },
+  "press the 5 min button on the microwave": {
+   "t90_s": 35.71333333333335,
+   "skill": "press"
+  },
+  "press the cancel button on the microwave": {
+   "t90_s": 35.71333333333335,
+   "skill": "press"
+  },
+  "record": {
+   "t90_s": 35.71333333333335,
+   "skill": "record"
+  },
+  "wait for the box to empty": {
+   "t90_s": 86.62333333333332,
+   "skill": "wait"
+  },
+  "wait for the box to fill": {
+   "t90_s": 51.06666666666667,
+   "skill": "wait"
+  },
+  "wait for the microwave to finish": {
+   "t90_s": 84.02000000000001,
+   "skill": "wait"
+  }
+ }
+}

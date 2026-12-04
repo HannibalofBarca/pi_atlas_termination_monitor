@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-atlas-termination-monitor"
+version = "0.1.0"
+description = "Online completion and failure detectors (value functions, completion classifier, Robometer, VLM judges) for Pi-Atlas subtasks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml", "pillow"]
+
+[project.optional-dependencies]
+vfe = ["huggingface_hub"]  # plus the openpi fork pi_atlas_value_functions (see README)
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["termination_monitor*"]
+
+[tool.setuptools.package-data]
+termination_monitor = ["config/*.yaml", "data/*.json"]
