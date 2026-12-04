@@ -11,7 +11,7 @@ Code, recommended thresholds and usage: https://github.com/HannibalofBarca/pi_at
 
 | | |
 |---|---|
-| openpi config | `pi05_recap_sa_hist8_h30_bellman`: https://github.com/HannibalofBarca/pi_atlas_value_functions @ 1abd250 + `openpi_patch/pi_atlas_value_models.patch` of the monitor repo |
+| openpi config | `pi05_recap_sa_hist8_h30_bellman`: https://github.com/HannibalofBarca/pi_atlas_value_functions @ 2b141e8 (or later) |
 | Backbone | PaliGemma of pi05_base, fine-tuned (value / completion head) |
 | Training data | `adityx23/pi-atlas-full-640p-spatialanno` (training split), 10k steps (checkpoint 9999), batch 64 |
 | Inputs | three cameras (base `zed_left`, left and right wrist), state_21, prompt = training-vocabulary subtask; plus the base camera at t − 0.5 s × (16..1) |
