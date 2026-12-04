@@ -17,7 +17,7 @@ Inputs per frame, exactly as in the eval (pi_atlas/tools/eval_rollouts_value.py)
   target    spatial model only: [x, y, z] in the robot base frame (m), or None (prompt without target, as its
             no-target training mode)
 
-Needs the openpi fork with the Pi-Atlas configs (pi_atlas_value_functions) importable, JAX with a GPU.
+Needs openpi = pi_atlas_value_functions @ 1abd250 + openpi_patch/pi_atlas_value_models.patch (see README), JAX with a GPU.
 """
 from __future__ import annotations
 

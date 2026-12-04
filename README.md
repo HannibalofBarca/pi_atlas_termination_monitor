@@ -16,6 +16,7 @@ termination_monitor/
   detectors/vfe.py       M1-M4 Pi-Atlas value functions / completion classifier (openpi, JAX)
   detectors/robometer.py M5 Robometer
   detectors/judges.py    M6 Guardian, M7 Qwen judge
+openpi_patch/            model code for M1-M4 (patch on pi_atlas_value_functions @ 1abd250)
 tests/                   equivalence with the offline eval code, unit tests, wrapper check
 hf/                      model cards + upload script of the four Pi-Atlas checkpoints
 ```
@@ -33,7 +34,7 @@ hf/                      model cards + upload script of the four Pi-Atlas checkp
 | M7 | VLM-as-judge Qwen (`qwen_judge`) | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (upstream), Guardian's prompt | `answer` | asynchronous |
 
 **M1–M4.** These are pi0.5 (PaliGemma) value models trained on `adityx23/pi-atlas-full-640p-spatialanno`, checkpoint 9999.
-- Their code and configs are in the openpi fork [pi_atlas_value_functions](https://github.com/HannibalofBarca/pi_atlas_value_functions).
+- Their code and configs: the openpi fork [pi_atlas_value_functions](https://github.com/HannibalofBarca/pi_atlas_value_functions) at `1abd250` plus `openpi_patch/pi_atlas_value_models.patch` from this repo (see Environments).
 - `progress` = value + 1, in [0, 1].
 - `progress_ahead` = the Bellman models' second head, i.e. their value 30 frames ahead.
 - M2 takes the spatial target `[x, y, z]` (robot base frame, m) when it is known, and runs without it otherwise.
@@ -122,10 +123,20 @@ The detectors need incompatible environments. The heuristics need only `numpy`, 
 | Detectors | Environment |
 |---|---|
 | Heuristics only | `pip install -e .` |
-| M1–M4 | `pip install -e .` inside an env with [pi_atlas_value_functions](https://github.com/HannibalofBarca/pi_atlas_value_functions) (openpi, JAX + CUDA) and `huggingface_hub`; openpi fetches the PaliGemma tokenizer on first use |
+| M1–M4 | the openpi fork with this repo's patch (below), JAX + CUDA, `huggingface_hub`, then `pip install -e .`; openpi fetches the PaliGemma tokenizer on first use |
 | M5 | Python 3.12, torch 2.11, transformers 5.8, qwen-vl-utils 0.0.14, lerobot 0.6.1 (Robometer model) |
 | M6 | Python 3.10, torch 2.3.0+cu121, transformers 4.41.2, flash-attn 2.5.9.post1, and a clone of [Guardian-FailCot](https://github.com/paulpacaud/Guardian-FailCot) (evaluated at a3d3fa3) with `GUARDIAN_REPO` pointing to it |
 | M7 | vLLM 0.34 (torch 2.14, transformers 5.22) and the Guardian-FailCot clone (for the prompt) |
+
+**Installing the model code (M1–M4).** The four models need configs and model code (history input, completion bins, spatial
+target, the `pi05_recap_sa_*` configs) that are shipped here as `openpi_patch/pi_atlas_value_models.patch`, against
+[pi_atlas_value_functions](https://github.com/HannibalofBarca/pi_atlas_value_functions) at `1abd250`:
+
+```bash
+git clone https://github.com/HannibalofBarca/pi_atlas_value_functions.git && cd pi_atlas_value_functions
+git checkout 1abd250 && git apply /path/to/pi_atlas_termination_monitor/openpi_patch/pi_atlas_value_models.patch
+# then install it as openpi (uv sync / pip install -e .) and this repo on top: pip install -e /path/to/pi_atlas_termination_monitor
+```
 
 GPU memory: the M1–M4 models are ~3B parameters each (bf16), Guardian 8B, Qwen 27B (BF16, one 80 GB+ GPU), Robometer 4B.
 
